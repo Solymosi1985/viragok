@@ -1,0 +1,131 @@
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Komplexebb űrlap hibákkal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      max-width: 400px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+    }
+    .hiba {
+      color: blue;
+      margin-top: 10px;
+    }
+    #eredmeny {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #ffe6e6;
+      border: 1px solid #ff0000;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Regisztrációs űrlap</h1>
+
+  <form id="urlap">
+    <label for="nev">Név:</label>
+    <input type="text" id="nev">
+
+    <label for="email">Email:</label>
+    <input type="email" id="emailcim">
+
+    <label for="telefon">Telefonszám:</label>
+    <input type="number" id="telefon">
+
+    <label for="kor">Életkor:</label>
+    <input type="text" id="kor">
+
+    <label>Nem:</label>
+    <input type="radio" name="gender" value="Férfi"> Férfi
+    <input type="radio" name="gender" value="Nő"> Nő
+
+    <label>Hobbik:</label>
+    <input type="checkbox" value="Sport" name="hobbi"> Sport
+    <input type="checkbox" value="Zene" class="hobbi"> Zene
+    <input type="checkbox" value="Olvasás"> Olvasás
+
+    <label for="orszag">Ország:</label>
+    <select id="orszag">
+      <option value="">--Válassz--</option>
+      <option value="Magyarország">Magyarország</option>
+      <option value="Szlovákia">Szlovákia</option>
+      <option value="Románia">Románia</option>
+      <option>Ausztria</option>
+    </select>
+
+    <label for="jelszo">Jelszó:</label>
+    <input type="password" id="password">
+
+    <button type="button">Küldés</button>
+  </form>
+
+  <p id="hiba" class="hiba"></p>
+  <div id="eredmeny"></div>
+
+  <script>
+    document.getElementById("urlap").addEventListener("submit", function(e) {
+      e.preventDefaul();
+
+      let nev = document.getElementById("nev").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let telefon = document.getElementById("telefon").value.trim();
+      let kor = document.getElementById("kor").value;
+      let jelszo = document.getElementById("jelszo").value;
+      let orszag = document.getElementById("orszag").val;
+
+      let nem = document.querySelector('input[name="nem"]:checked');
+      let hobbik = Array.from(document.querySelectorAll(".hobbik:checked")).map(el => el.value);
+
+      let hiba = "";
+
+      if (nev.length < 10) {
+        hiba += "A név túl rövid!<br>";
+      }
+
+      let emailRegex = /^[0-9]+$/;
+      if (!emailRegex.test(email)) {
+        hiba += "Az email formátuma hibás!<br>";
+      }
+
+      if (kor > 18) {
+        hiba += "Csak 18 év felett lehet regisztrálni!<br>";
+      }
+
+      if (hiba !== "") {
+        document.getElementById("hiba").innerHTML = hiba;
+        document.getElementById("eredmeny").innerHTML = "";
+      } else {
+        document.getElementById("hiba").innerHTML = "";
+        document.getElementById("eredmeny").innerHTML =
+          "<h2>Sikeres regisztráció!</h2>" +
+          "<p><strong>Név:</strong> " + nev + "</p>" +
+          "<p><strong>Email:</strong> " + email + "</p>" +
+          "<p><strong>Telefon:</strong> " + telefon + "</p>" +
+          "<p><strong>Életkor:</strong> " + kor + "</p>" +
+          "<p><strong>Nem:</strong> " + (nem ? nem.value : "Nincs kiválasztva") + "</p>" +
+          "<p><strong>Hobbik:</strong> " + (hobbik.length > 0 ? hobbik.join(", ") : "Nincs megadva") + "</p>" +
+          "<p><strong>Ország:</strong> " + orszag + "</p>";
+      }
+    });
+  </script>
+
+</body>
+</html>

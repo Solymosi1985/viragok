@@ -1,0 +1,156 @@
+
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Komplexebb űrlap</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      max-width: 400px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+    }
+    .hiba {
+      color: red;
+      margin-top: 10px;
+    }
+    #eredmeny {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #e6ffe6;
+      border: 1px solid #33cc33;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Regisztrációs űrlap</h1>
+
+  <form id="urlap">
+    <label for="nev">Név:</label>
+    <input type="text" id="nev">
+
+    <label for="email">Email:</label>
+    <input type="text" id="email">
+
+    <label for="telefon">Telefonszám:</label>
+    <input type="text" id="telefon" placeholder="+36 30 123 4567">
+
+    <label for="kor">Életkor:</label>
+    <input type="number" id="kor">
+
+    <label>Nem:</label>
+    <input type="radio" name="nem" value="Férfi"> Férfi
+    <input type="radio" name="nem" value="Nő"> Nő
+
+    <label>Hobbik:</label>
+    <input type="checkbox" value="Sport" class="hobbi"> Sport
+    <input type="checkbox" value="Zene" class="hobbi"> Zene
+    <input type="checkbox" value="Olvasás" class="hobbi"> Olvasás
+
+    <label for="orszag">Ország:</label>
+    <select id="orszag">
+      <option value="">--Válassz--</option>
+      <option value="Magyarország">Magyarország</option>
+      <option value="Szlovákia">Szlovákia</option>
+      <option value="Románia">Románia</option>
+      <option value="Ausztria">Ausztria</option>
+    </select>
+
+    <label for="jelszo">Jelszó:</label>
+    <input type="password" id="jelszo">
+
+    <button type="submit" style="margin-top:15px;">Küldés</button>
+  </form>
+
+  <p id="hiba" class="hiba"></p>
+  <div id="eredmeny"></div>
+
+  <script>
+    document.getElementById("urlap").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let nev = document.getElementById("nev").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let telefon = document.getElementById("telefon").value.trim();
+      let kor = document.getElementById("kor").value;
+      let jelszo = document.getElementById("jelszo").value;
+      let orszag = document.getElementById("orszag").value;
+
+      let nem = document.querySelector('input[name="nem"]:checked');
+      let hobbik = Array.from(document.querySelectorAll(".hobbi:checked")).map(el => el.value);
+
+      let hiba = "";
+
+      
+      if (nev.length < 2) {
+        hiba += "A név túl rövid!<br>";
+      }
+
+   
+      let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        hiba += "Az email formátuma hibás!<br>";
+      }
+
+      
+      let telRegex = /^\+36\s?\d{1,2}\s?\d{3}\s?\d{3,4}$/;
+      if (!telRegex.test(telefon)) {
+        hiba += "A telefonszám formátuma nem megfelelő! (pl.: +36 30 123 4567)<br>";
+      }
+
+     
+      if (kor < 18) {
+        hiba += "Csak 18 év felett lehet regisztrálni!<br>";
+      }
+
+     
+      if (!nem) {
+        hiba += "Kérlek, válassz nemet!<br>";
+      }
+
+
+      if (orszag === "") {
+        hiba += "Kérlek, válassz országot!<br>";
+      }
+
+    
+      if (jelszo.length < 6) {
+        hiba += "A jelszónak legalább 6 karakter hosszúnak kell lennie!<br>";
+      }
+
+      if (hiba !== "") {
+        document.getElementById("hiba").innerHTML = hiba;
+        document.getElementById("eredmeny").innerHTML = "";
+      } else {
+        document.getElementById("hiba").innerHTML = "";
+        document.getElementById("eredmeny").innerHTML =
+          "<h2>Sikeres regisztráció!</h2>" +
+          "<p><strong>Név:</strong> " + nev + "</p>" +
+          "<p><strong>Email:</strong> " + email + "</p>" +
+          "<p><strong>Telefon:</strong> " + telefon + "</p>" +
+          "<p><strong>Életkor:</strong> " + kor + "</p>" +
+          "<p><strong>Nem:</strong> " + nem.value + "</p>" +
+          "<p><strong>Hobbik:</strong> " + (hobbik.length > 0 ? hobbik.join(", ") : "Nincs megadva") + "</p>" +
+          "<p><strong>Ország:</strong> " + orszag + "</p>";
+      }
+    });
+  </script>
+
+</body>
+</html>
